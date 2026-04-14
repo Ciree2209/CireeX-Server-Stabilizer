@@ -1,0 +1,31 @@
+name: CireeX-Server-Stabilizer
+version: 1.0.0
+main: com.cireex.stabilizer.StabilizerPlugin
+api-version: 1.8
+author: Ciree
+description: High-performance server stabilizer for ranked BedWars and Practice PvP networks
+
+commands:
+  stabilizer:
+    description: Main stabilizer command
+    usage: /<command> <subcommand>
+    aliases: [stab, perf, tps]
+    permission: stabilizer.admin
+
+permissions:
+  stabilizer.admin:
+    description: Full access to all stabilizer commands
+    default: op
+    children:
+      stabilizer.control: true
+      stabilizer.view: true
+  
+  stabilizer.control:
+    description: Control stabilizer operations (cleanup, throttle, reload)
+    default: op
+    children:
+      stabilizer.view: true
+  
+  stabilizer.view:
+    description: View performance statistics
+    default: op

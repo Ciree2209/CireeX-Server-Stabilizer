@@ -1,0 +1,674 @@
+# ==========================================
+# CireeX Server Stabilizer Configuration
+# ==========================================
+# Production-grade performance optimization
+# For Minecraft 1.8.8 PvP Networks
+# ==========================================
+
+# ==========================================
+# PERFORMANCE MONITORING
+# ==========================================
+performance:
+  # TPS target and thresholds
+  target-tps: 20.0
+  warning-tps: 19.5
+  critical-tps: 18.0
+  
+  # MSPT (Milliseconds per tick) thresholds
+  warning-mspt: 45
+  critical-mspt: 50
+  spike-mspt: 60
+  
+  # Monitoring intervals (in ticks)
+  tps-calculation-interval: 20
+  performance-check-interval: 100
+  
+  # Memory monitoring
+  memory:
+    warning-threshold-percent: 85
+    critical-threshold-percent: 95
+    gc-pause-warning-ms: 100
+
+# ==========================================
+# ENTITY MANAGEMENT
+# ==========================================
+entities:
+  # Enable entity management system
+  enabled: true
+  
+  # Per-chunk entity limits
+  limits:
+    # Living entities (mobs)
+    living:
+      default: 30
+      per-world:
+        world: 25
+        world_nether: 20
+        world_the_end: 15
+    
+    # Items on ground
+    items:
+      default: 40
+      per-world:
+        world: 35
+    
+    # Armor stands
+    armor-stands:
+      default: 20
+    
+    # Experience orbs
+    experience:
+      default: 25
+    
+    # Projectiles (arrows, snowballs, etc)
+    projectiles:
+      default: 15
+  
+  # Mob stacking
+  stacking:
+    enabled: true
+    max-stack-size: 10
+    merge-radius: 2.0
+    require-same-type: true
+    preserve-custom-names: true
+  
+  # Entity cleanup
+  cleanup:
+    # Interval in ticks (1200 = 1 minute)
+    interval: 1200
+    
+    # Remove entities older than X seconds
+    max-age:
+      items: 300
+      projectiles: 60
+      experience: 180
+    
+    # Combat protection (seconds)
+    # Don't remove entities near recent combat
+    combat-protection-time: 15
+    combat-protection-radius: 8.0
+
+# ==========================================
+# ITEM OPTIMIZATION
+# ==========================================
+items:
+  # Item merging
+  merging:
+    enabled: true
+    merge-radius: 1.5
+    check-interval: 100
+  
+  # Valuable item protection
+  protected-items:
+    # Weapons & Tools
+    - DIAMOND_SWORD
+    - IRON_SWORD
+    - STONE_SWORD
+    - DIAMOND_AXE
+    - IRON_AXE
+    - STONE_AXE
+    - DIAMOND_PICKAXE
+    - IRON_PICKAXE
+    - STONE_PICKAXE
+    - DIAMOND_SHOVEL
+    - IRON_SHOVEL
+    - BOW
+    - FISHING_ROD
+    - FLINT_AND_STEEL
+    
+    # Diamond Armor
+    - DIAMOND_HELMET
+    - DIAMOND_CHESTPLATE
+    - DIAMOND_LEGGINGS
+    - DIAMOND_BOOTS
+    
+    # Iron Armor
+    - IRON_HELMET
+    - IRON_CHESTPLATE
+    - IRON_LEGGINGS
+    - IRON_BOOTS
+    
+    # Gold Armor
+    - GOLD_HELMET
+    - GOLD_CHESTPLATE
+    - GOLD_LEGGINGS
+    - GOLD_BOOTS
+    
+    # Chain Armor
+    - CHAINMAIL_HELMET
+    - CHAINMAIL_CHESTPLATE
+    - CHAINMAIL_LEGGINGS
+    - CHAINMAIL_BOOTS
+    
+    # Leather Armor
+    - LEATHER_HELMET
+    - LEATHER_CHESTPLATE
+    - LEATHER_LEGGINGS
+    - LEATHER_BOOTS
+    
+    # Resources & Valuables
+    - DIAMOND
+    - EMERALD
+    - GOLD_INGOT
+    - IRON_INGOT
+    - GOLD_BLOCK
+    - IRON_BLOCK
+    - DIAMOND_BLOCK
+    - EMERALD_BLOCK
+    
+    # Consumables & Potions
+    - GOLDEN_APPLE
+    - POTION
+    - SPLASH_POTION
+    - ENDER_PEARL
+    - EGG
+    - SNOWBALL
+    
+    # Projectiles & Ammunition
+    - ARROW
+    - SPECTRAL_ARROW
+    - TIPPED_ARROW
+    
+    # Building Blocks (Common in PvP)
+    - WOOD
+    - LOG
+    - COBBLESTONE
+    - STONE
+    - SANDSTONE
+    - WOOL
+    - STAINED_CLAY
+    - GLASS
+    
+    # Food Items
+    - COOKED_BEEF
+    - STEAK
+    - COOKED_CHICKEN
+    - BREAD
+    - MUSHROOM_STEW
+    
+    # Utility Items
+    - WATER_BUCKET
+    - LAVA_BUCKET
+    - TNT
+    - WEB
+    - COMPASS
+    - CLOCK
+    - SHIELD
+
+# ==========================================
+# CHUNK OPTIMIZATION
+# ==========================================
+chunks:
+  auto-unload:
+    enabled: true
+    # Unload chunks with no players within X blocks
+    inactive-radius: 128
+    # Check interval (ticks)
+    check-interval: 600
+    # Minimum time chunk must be inactive (seconds)
+    min-inactive-time: 60
+  
+  # Monitor force-loaded chunks
+  monitor-force-loaded: true
+
+# ==========================================
+# WORLD OPTIMIZATION
+# ==========================================
+worlds:
+  # Dynamic random tick adjustment
+  random-ticks:
+    enabled: true
+    # Normal operation
+    normal-value: 3
+    # When TPS is low
+    throttled-value: 1
+  
+  # Redstone optimization
+  redstone:
+    enabled: true
+    throttle-hoppers: true
+  
+  # World-specific settings
+  per-world:
+    world:
+      optimize: true
+    world_nether:
+      optimize: true
+    world_the_end:
+      optimize: false
+
+# ==========================================
+# DYNAMIC THROTTLING
+# ==========================================
+throttling:
+  enabled: true
+  
+  # Throttle stages based on TPS
+  stages:
+    # Stage 1: TPS < 19.8
+    stage1:
+      tps-threshold: 19.8
+      mob-spawn-reduction: 0.8
+      hopper-frequency: 0.9
+      pause-cosmetics: false
+    
+    # Stage 2: TPS < 19.5
+    stage2:
+      tps-threshold: 19.5
+      mob-spawn-reduction: 0.6
+      hopper-frequency: 0.7
+      pause-cosmetics: true
+    
+    # Stage 3: TPS < 19.0 (Critical)
+    stage3:
+      tps-threshold: 19.0
+      mob-spawn-reduction: 0.3
+      hopper-frequency: 0.5
+      pause-cosmetics: true
+  
+  # Recovery settings
+  recovery:
+    # TPS must be above this to restore normal operation
+    restore-threshold: 19.9
+    # Gradual restoration over X ticks
+    restoration-time: 200
+
+# ==========================================
+# LAG SPIKE PROTECTION
+# ==========================================
+spike-protection:
+  enabled: true
+  
+  # Detection settings
+  detection:
+    # MSPT spike threshold
+    spike-threshold: 60
+    # Number of consecutive spikes to trigger action
+    consecutive-spikes: 3
+  
+  # Actions on spike detection
+  actions:
+    log-warning: true
+    generate-report: true
+    auto-throttle: true
+    notify-admins: true
+
+# ==========================================
+# SAFE ZONES
+# ==========================================
+safe-zones:
+  # Worlds that are protected
+  protected-worlds:
+    - bedwars
+    - practice
+    - ranked
+  
+  # Region protection (requires WorldGuard)
+  use-worldguard: false
+  protected-regions:
+    - arena1
+    - arena2
+
+# ==========================================
+# ADMIN SETTINGS
+# ==========================================
+admin:
+  # Performance reports directory
+  reports-directory: "plugins/CireeX-Server-Stabilizer/reports"
+  
+  # Notification settings
+  notifications:
+    # Notify admins on performance issues
+    enabled: true
+    # Minimum permission level to receive notifications
+    permission: "stabilizer.admin"
+  
+  # Debug mode
+  debug:
+    enabled: false
+    # Log all optimization actions
+    log-all-actions: false
+    # Show performance metrics in console
+    console-metrics: false
+
+# ==========================================
+# ADVANCED FEATURES
+# ==========================================
+advanced:
+  # Adaptive learning
+  adaptive-learning:
+    enabled: true
+    # Learn server load patterns over time
+    track-patterns: true
+    # Adjust thresholds based on history
+    auto-adjust-thresholds: false
+  
+  # Auto optimization profiles
+  auto-profiles:
+    enabled: true
+    # Low player count (<10)
+    low-load:
+      relaxed-limits: true
+      extended-cleanup-intervals: true
+    # Medium player count (10-50)
+    medium-load:
+      normal-limits: true
+    # High player count (>50)
+    high-load:
+      strict-limits: true
+      aggressive-cleanup: true
+  
+  # Night-time deep cleanup
+  night-cleanup:
+    enabled: true
+    # Server time when deep cleanup runs (in ticks, 18000 = midnight)
+    cleanup-time: 18000
+    # Extra aggressive cleanup at night
+    aggressive: true
+  
+  # Performance history
+  history:
+    enabled: true
+    # Keep performance data for X hours
+    retention-hours: 24
+    # Save interval (minutes)
+    save-interval: 5
+
+# ==========================================
+# ARENA-AWARE ZONES (Advanced Extension)
+# ==========================================
+zones:
+  enabled: true
+  
+  # Auto-detect active arenas/matches
+  arena-detection:
+    auto-detect: true
+    # Radius around combat to create protection zone
+    combat-radius: 50
+    # Minimum players to create a zone
+    min-players: 2
+  
+  # Per-world optimization profiles
+  world-profiles:
+    # Example: Lobby world
+    lobby:
+      type: LOBBY
+      optimization-level: AGGRESSIVE
+    
+    # Example: Arena world
+    arena:
+      type: ARENA
+      optimization-level: NONE
+    
+    # Example: Practice world
+    practice:
+      type: ARENA
+      optimization-level: NONE
+    
+    # Example: Resource world
+    resource:
+      type: RESOURCE
+      optimization-level: AGGRESSIVE
+
+# ==========================================
+# ASYNC PERFORMANCE SCANNING (Advanced)
+# ==========================================
+async:
+  enabled: true
+  # Number of async scanner threads
+  scanner-threads: 2
+  # Scan interval in ticks (100 = 5 seconds)
+  scan-interval: 100
+
+# ==========================================
+# BATCH SCHEDULING (Advanced)
+# ==========================================
+batching:
+  enabled: true
+  # Maximum operations per tick
+  max-operations-per-tick: 10
+  # Scale operations based on current TPS
+  tps-scaling: true
+
+# ==========================================
+# PREDICTIVE CONTROL (Advanced)
+# ==========================================
+prediction:
+  enabled: true
+  # Days of history to store
+  history-days: 7
+  # Pre-throttle before predicted lag (minutes)
+  pre-throttle-minutes: 5
+
+# ==========================================
+# PLUGIN CPU BUDGETING (Advanced)
+# ==========================================
+budgets:
+  enabled: true
+  
+  # Plugin priority levels
+  priorities:
+    # NEVER throttle these plugins
+    critical:
+      - BedWars
+      - Practice
+      - QueueSystem
+      - CombatEngine
+    
+    # Throttle only when TPS < 19.0
+    high:
+      - MatchManager
+      - Parties
+    
+    # Throttle when TPS < 19.5
+    low:
+      - Cosmetics
+      - Trails
+      - Holograms
+      - TabList
+
+# ==========================================
+# LAG ISOLATION ENGINE (Advanced)
+# ==========================================
+isolation:
+  enabled: true
+  # Task execution threshold in milliseconds
+  task-threshold-ms: 50
+  # Auto-slow offending tasks
+  auto-slow: true
+
+# ==========================================
+# CLIENT SMOOTHING (Advanced)
+# ==========================================
+smoothing:
+  enabled: true
+  # Distance-based entity culling
+  entity-distance-culling: true
+  # Throttle cosmetic effects only
+  cosmetic-throttling: true
+  # NEVER affects combat particles or projectiles
+
+# ==========================================
+# FAIL-SAFE SYSTEM (Advanced)
+# ==========================================
+failsafe:
+  enabled: true
+  # Auto-disable optimization if any risk detected
+  auto-disable-on-risk: true
+
+
+# ==========================================
+# ELITE SMOOTHING EXTENSIONS
+# ==========================================
+
+# Micro-Tick Load Distribution
+microtick:
+  enabled: true
+  max-heavy-ops-per-tick: 5
+  adaptive-scaling: true
+  ai-rotation-delay: 2  # ticks between AI updates
+  excluded-operations:
+    - combat
+    - player-interaction
+    - item-spawn
+
+# Performance Heat Mapping
+heatmap:
+  enabled: true
+  resolution: 16  # blocks per cell
+  decay-rate: 0.95  # heat decay per second
+  update-interval: 20  # ticks
+  hotspot-thresholds:
+    entity-density: 50.0
+    chunk-activity: 100.0
+    player-cluster: 10.0
+    tick-cost: 15.0  # milliseconds
+
+# Arena Predictive Preloading
+preloader:
+  enabled: true
+  preload-radius: 5  # chunks
+  warmup-delay: 100  # ticks (5 seconds)
+  min-tps-threshold: 19.5
+  countdown-patterns:
+    - "Match starting in"
+    - "Game begins in"
+    - "Arena opening in"
+
+# Lag Cascade Protection
+cascade:
+  enabled: true
+  sensitivity: 0.7  # 0.0-1.0 detection sensitivity
+  root-detection-depth: 5
+  throttle-duration: 100  # ticks
+  auto-recovery: true
+  cascade-threshold: 3  # events to trigger protection
+
+# Perceived Smoothness (Client-Side)
+perceived:
+  enabled: true
+  chunk-send-rate: 2  
+  cosmetic-throttle-levels:
+    ambient-particles: 50  
+    ambient-sounds: 75
+    distant-mobs: 80
+  prioritization:
+    combat-range: 32  
+    normal-range: 64  
+    distant-range: 128  
+
+# ==========================================
+# V4.0 ELITE FEATURES
+# ==========================================
+
+# Adaptive Tick Virtualization
+# Dynamically adjust tick frequencies per system based on TPS
+tickVirtualization:
+  enabled: true
+  # TPS above this = can relax intervals
+  high-tps-threshold: 19.8
+  # TPS below this = aggressive intervals
+  low-tps-threshold: 19.0
+
+# Global Object Pooling
+# Reduce GC pressure by reusing common objects
+objectPooling:
+  enabled: true
+  max-pool-size: 1000
+  auto-expand: true
+  # Pre-warm pools on startup
+  prewarm-on-startup: true
+
+# Predictive Memory Prewarming
+# Pre-allocate resources before peak hours
+memoryPrewarm:
+  enabled: true
+  # Minutes before peak to start prewarming
+  prewarm-duration-minutes: 5
+  # Auto-detect peak hours from player patterns
+  auto-detect-peak-hours: true
+  # Manual peak hours if auto-detect disabled (0-23)
+  manual-peak-hours:
+    - 14
+    - 15
+    - 16
+    - 17
+    - 18
+    - 19
+    - 20
+  # Thread pool warming size
+  warm-pool-size: 10
+
+# Smart Network Packet Pacing
+# Adjust packet send rates dynamically
+packetPacing:
+  enabled: true
+  # Player count thresholds
+  low-player-threshold: 10
+  high-player-threshold: 50
+  # Never throttle these packet types (always critical)
+  never-throttle:
+    - PLAYER_MOVE
+    - COMBAT_EVENT
+    - INVENTORY_UPDATE
+    - PLAYER_DAMAGE
+
+# Hot-Path Profiling
+# Detect and optimize frequently executed code
+hotPathOptimization:
+  enabled: true
+  # Profiling check interval in milliseconds
+  profiling-interval-ms: 5000
+  # Execution count threshold to be considered "hot"
+  hot-path-threshold: 1000
+  # Auto-log optimization suggestions
+  auto-suggest: true
+
+# Self-Tuning AI Optimizer
+# Autonomous optimization with learning
+selfTuningAI:
+  enabled: true
+  # Target TPS to optimize for
+  target-tps: 19.95
+  # Ticks per tuning cycle (5 minutes default)
+  tuning-cycle-ticks: 6000
+  # Minimum TPS improvement to keep a change
+  improvement-threshold: 0.01
+  # Auto-rollback on performance degradation
+  auto-rollback: true
+  # Learn from hourly patterns
+  pattern-learning: true
+
+# ==========================================
+# COMBAT SMOOTHNESS LAYER
+# ==========================================
+
+# Combat Packet Smoothing
+# Improves hit registration and knockback feel
+combatSmoothing:
+  enabled: true
+  # Priority level for combat packets (1-10, higher = more aggressive)
+  priorityLevel: 8
+  # Max ticks to spread velocity packets (1-2)
+  maxVelocitySpreadTicks: 2
+  # Jitter smoothing window in milliseconds
+  jitterWindowMs: 50
+  # Percentage of resources reserved for combat packets
+  combatPacketReservePercent: 25.0
+
+# Hit Timing Consistency
+# Monitors and corrects hit timing irregularities
+hitConsistency:
+  enabled: true
+  # Monitor interval in ticks
+  monitorInterval: 20
+  # Anomaly detection threshold (standard deviations)
+  anomalyThreshold: 2.0
+  # Enable adaptive correction based on detected patterns
+  adaptiveCorrection: true
+
+# ==========================================
+# DO NOT MODIFY BELOW THIS LINE
+# ==========================================
+config-version: 5
+
